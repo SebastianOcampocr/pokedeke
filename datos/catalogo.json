@@ -8007,9 +8007,9 @@
     "categoriaCorta": "Suelta",
     "idioma": "Inglés",
     "precio": 800,
-    "stock": 1,
-    "estado": "Disponible",
-    "vendidos": 0,
+    "stock": 0,
+    "estado": "Agotado",
+    "vendidos": 1,
     "orden": 327,
     "fotos": [
       "/productos/chandelure-137-30th-celebration.webp"
@@ -11031,9 +11031,9 @@
     "categoriaCorta": "Suelta",
     "idioma": "Chino",
     "precio": 1400,
-    "stock": 1,
-    "estado": "Disponible",
-    "vendidos": 0,
+    "stock": 0,
+    "estado": "Agotado",
+    "vendidos": 1,
     "orden": 449,
     "fotos": [
       "/productos/hisuian-zorua-122-chinese-30th-celebration.webp"
