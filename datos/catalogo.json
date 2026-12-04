@@ -7910,8 +7910,9 @@
     "idioma": "Inglés",
     "precio": 135000,
     "precioAntes": 160000,
-    "stock": 0,
-    "estado": "En camino",
+    "stock": 1,
+    "estado": "Disponible",
+    "destacado": true,
     "vendidos": 3,
     "orden": 322,
     "fotos": [
