@@ -16,7 +16,7 @@ import {
   PRODUCTOS,
   valoresUnicos,
 } from "@/lib/productos";
-import { useAgotadosAlFinal } from "@/lib/vivo";
+import { useAgotadosAlFinal, useOfertaBulk } from "@/lib/vivo";
 import { Revelar } from "./Revelar";
 import { TarjetaProducto } from "./TarjetaProducto";
 
@@ -106,6 +106,7 @@ export function Catalogo({
   precioInicial?: string;
   grupoInicial?: string;
 }) {
+  const ofertaBulk = useOfertaBulk();
   const [busqueda, setBusqueda] = useState(busquedaInicial);
   const [juego, setJuego] = useState("");
   const [categoria, setCategoria] = useState(categoriaInicial);
@@ -338,7 +339,10 @@ export function Catalogo({
             href="/bulk"
             className="mb-2 block min-h-11 content-center font-bold text-azul underline"
           >
-            ¿Vas a llevar varias? Creá tu bulk y te salen más baratas
+            {/* Lo de "más baratas" solo si el script ya anuncia el precio del bulk. */}
+            {ofertaBulk
+              ? "¿Vas a llevar varias? Creá tu bulk y te salen más baratas"
+              : "¿Vas a llevar varias? Armá tu bulk escogiéndolas una por una"}
           </Link>
         ) : null}
 
