@@ -22,6 +22,8 @@ export type Oferta = {
   /** "bulk" es Creá tu bulk. Un servidor viejo no lo manda. */
   id?: string;
   nombre: string;
+  /** Lo que dicen el pedido y los correos ("del bulk"). La página no lo usa. */
+  rotulo?: string;
   /** Para escribir "cada una" en vez de "cada uno". */
   femenino?: boolean;
   desde: number;

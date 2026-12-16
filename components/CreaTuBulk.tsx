@@ -126,7 +126,7 @@ export function CreaTuBulk() {
     const elegidas = [...libres]
       .sort(() => Math.random() - 0.5)
       .slice(0, faltan);
-    elegidas.forEach((carta) => agregarAlCarrito(carta, 1));
+    elegidas.forEach((carta) => agregarAlCarrito(carta, 1, { contar: false }));
     if (elegidas.length > 0) sonar("sello");
   }
 

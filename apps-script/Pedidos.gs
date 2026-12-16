@@ -150,6 +150,8 @@ const CONFIG = {
       // suben el precio a una, sale del bulk; si se lo bajan a ₡500, entra.
       id: "bulk",
       nombre: "cartas del bulk",
+      // Así sale en el pedido, los correos y Ventas: "Oferta del bulk".
+      rotulo: "del bulk",
       femenino: true,
       categoria: "Carta suelta (single)",
       precioHasta: 500,
@@ -758,6 +760,7 @@ function ofertasVigentes(productos) {
     .map((oferta) => ({
       id: oferta.id || "",
       nombre: oferta.nombre,
+      rotulo: oferta.rotulo || oferta.nombre,
       ...(oferta.femenino ? { femenino: true } : {}),
       buscar: oferta.buscar || "",
       ...(oferta.enlace ? { enlace: oferta.enlace } : {}),
@@ -783,7 +786,7 @@ function aplicarOfertas(lineas, ofertas) {
       if (linea.precio <= oferta.precio) return;
       linea.precioNormal = linea.precioNormal || linea.precio;
       linea.precio = oferta.precio;
-      linea.oferta = oferta.nombre;
+      linea.oferta = oferta.rotulo || oferta.nombre;
     });
   });
 }

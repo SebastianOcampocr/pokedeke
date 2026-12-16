@@ -1769,9 +1769,13 @@ body {
     line-height: 1;
   }
 
-  /* El gorro de Deke se sale por arriba del dibujo. */
+  /* El gorro de Deke se sale por arriba del dibujo. En el comprobante no va. */
   html[data-navidad] .deke-gorro {
     display: inline;
+  }
+
+  html[data-navidad] .comprobante-hoja .deke-gorro {
+    display: none;
   }
 
   html[data-navidad] svg[data-deke] {
@@ -1854,11 +1858,11 @@ body {
     animation-duration: 2.4s;
   }
 
-  /* La nieve cae detrás del rótulo y por encima de lo demás, sin atajar toques. */
+  /* La nieve cae detrás de todo: se ve sobre el amarillo y nunca tapa textos ni botones. */
   .nieve {
     position: fixed;
     inset: 0;
-    z-index: 15;
+    z-index: -1;
     overflow: hidden;
     pointer-events: none;
   }

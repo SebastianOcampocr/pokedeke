@@ -71,7 +71,8 @@ export function CintilloNavidad() {
   );
 }
 
-const FOCOS = 60;
+// 26 px cada uno: alcanzan para pantallas de casi 3 000 px; lo que sobra se recorta.
+const FOCOS = 110;
 
 /** La tira de luces que cuelga del toldo. */
 export function LucesNavidad() {

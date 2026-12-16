@@ -113,7 +113,12 @@ export function useCarrito() {
   return { lineas, cupon, unidades };
 }
 
-export function agregarAlCarrito(producto: Producto, cantidad: number) {
+/** `contar: false` para lo que no escogió la persona (completar el bulk al azar). */
+export function agregarAlCarrito(
+  producto: Producto,
+  cantidad: number,
+  { contar = true }: { contar?: boolean } = {},
+) {
   almacen.guardar((previo) => {
     const existente = previo.lineas.find((l) => l.slug === producto.slug);
     const nueva = Math.min(
@@ -127,7 +132,7 @@ export function agregarAlCarrito(producto: Producto, cantidad: number) {
     };
   });
   contarCarrito();
-  contarVisita(producto.slug, "carrito");
+  if (contar) contarVisita(producto.slug, "carrito");
 }
 
 export function cambiarCantidad(producto: Producto, cantidad: number) {

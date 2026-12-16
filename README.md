@@ -66,7 +66,18 @@ Lo que conviene saber:
 
 ### Ofertas por cantidad
 
-Hoy hay una: llevando 5 o más Pikachus comunes de 30th Celebration, cada uno queda en ₡750. Se pueden combinar números distintos.
+Hoy hay dos:
+
+- **Pikachus de 30th Celebration:** llevando 5 o más Pikachus comunes, cada uno queda en ₡750. Se pueden combinar números distintos.
+- **Creá tu bulk** (página `/bulk`): toda carta suelta que en la hoja cueste ₡500 o menos entra sola. Llevando 5 o más, cada una queda en ₡300 (5 = ₡1 500, 10 = ₡3 000). Con menos de 5 van a su precio normal. Si a una carta le subís el precio en la hoja, sale del bulk; si se lo bajás a ₡500, entra.
+
+Para cambiar el bulk, en `ofertasPorCantidad` de `apps-script/Pedidos.gs` (la oferta con `id: "bulk"`):
+
+- `desde`: cuántas cartas pide (hoy 5).
+- `precio`: lo que cuesta cada una con la oferta (hoy ₡300).
+- `precioHasta`: el precio máximo para entrar (hoy ₡500). Si lo cambiás, cambiá también `BULK` en `lib/productos.ts`, que solo sirve para armar la página antes de que conteste la hoja.
+
+Para quitar el bulk, borrá esa oferta del script: la página `/bulk` dice entonces que el precio de bulk vuelve pronto y las cartas siguen a su precio normal.
 
 - Las ofertas viven en `ofertasPorCantidad`, al inicio de `apps-script/Pedidos.gs`. La hoja es la que cobra el precio de oferta y la anuncia a la página.
 - La página la muestra solo cuando la hoja la anuncia y hay stock suficiente para llegar a la cantidad. Así nunca promete un precio que no se cobra.
@@ -74,6 +85,14 @@ Hoy hay una: llevando 5 o más Pikachus comunes de 30th Celebration, cada uno qu
 - En Ventas cada unidad queda al precio de oferta y en Notas sale el nombre de la oferta.
 
 Si cambiás el WhatsApp, las tarifas, los cupones o el envío gratis en `lib/tienda.ts`, cambialos también en `CONFIG`, al inicio de `apps-script/Pedidos.gs`. Después de editar ese archivo hay que pegarlo otra vez en Apps Script y crear una versión nueva en **Implementar > Administrar implementaciones**.
+
+### Navidad
+
+Del 1 de Diciembre al 6 de Enero la página trae un cintillo verde arriba ("¡Feliz Navidad desde el mezzanine!", que lleva a Creá tu bulk), luces en el toldo, nieve y a Deke con gorro. Se prende y se apaga sola con la fecha del teléfono de cada quien: no hay que volver a publicar.
+
+- Las fechas están en `NAVIDAD`, en `lib/tienda.ts`. Para quitarla antes, poné en `hasta` una fecha que ya pasó y publicá.
+- La nieve no sale en teléfonos con "reducir movimiento" y cae detrás del contenido: nunca tapa textos ni botones.
+- Los correos y el comprobante no cambian.
 
 ## Cómo se calcula el envío por Correos
 
