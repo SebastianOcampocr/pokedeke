@@ -131,17 +131,32 @@ const CONFIG = {
   // Apagados hasta decidir las promociones. Deben coincidir con lib/tienda.ts.
   cupones: {},
   // Precio especial por llevar varias unidades de un grupo. Entran los productos
-  // cuyo enlace calza con `slug`. Solo baja precios: lo que ya cuesta menos o está
-  // en preventa queda por fuera. La página muestra la oferta solo cuando este
-  // script la anuncia, así que no hay que copiarla en lib/tienda.ts.
+  // cuyo enlace calza con `slug`, o los de una `categoria` que cuestan hasta
+  // `precioHasta`. Solo baja precios: lo que ya cuesta menos o no está Disponible
+  // queda por fuera. La página muestra la oferta solo cuando este script la
+  // anuncia, así que no hay que copiarla en lib/tienda.ts.
   ofertasPorCantidad: [
     {
+      id: "pikachus-30th",
       nombre: "Pikachus de 30th Celebration",
       slug: /^pikachu-\d+-30th-celebration$/,
       // Lo que la página escribe en el buscador para mostrarlos.
       buscar: "Pikachu",
       desde: 5,
       precio: 750,
+    },
+    {
+      // Creá tu bulk: toda carta suelta de ₡500 o menos entra sola. Si en la hoja le
+      // suben el precio a una, sale del bulk; si se lo bajan a ₡500, entra.
+      id: "bulk",
+      nombre: "cartas del bulk",
+      femenino: true,
+      categoria: "Carta suelta (single)",
+      precioHasta: 500,
+      // La página del bulk, para "Seguir armando tu bulk".
+      enlace: "/bulk",
+      desde: 5,
+      precio: 300,
     },
   ],
 };
@@ -165,7 +180,7 @@ const HOJAS = {
 };
 
 // Sube con cada cambio: la página y las pruebas leen esta marca con un GET.
-const VERSION = "2026-11-16-busca-whatsapp";
+const VERSION = "2026-12-16-bulk";
 const ENTREGADO = "Entregado";
 const PEDIDO_ESPECIAL = "Pedido especial";
 // Estados del inventario. Los escribe la tienda en la columna "Estado en la página"
@@ -655,9 +670,10 @@ function productosPorSlug() {
     // Ya no hay adelantos ni apartados: todo se cobra completo.
     grupo.precioCobrado = grupo.precio;
     grupo.llegada = grupo.estado === ESTADOS.pedidoEspecial ? grupo.entrega : null;
+    grupo.categoria = String(ultimo("Categoría") || "");
     grupo.peso =
       Number(ultimo("Peso (g)")) ||
-      CONFIG.pesos[ultimo("Categoría")] ||
+      CONFIG.pesos[grupo.categoria] ||
       CONFIG.pesoSinCategoria;
   });
   return grupos;
@@ -732,19 +748,23 @@ function calcularDescuento(codigo, subtotal) {
 
 /** Cada oferta con los productos que entran hoy. Las que no tienen ninguno no salen. */
 function ofertasVigentes(productos) {
+  const entra = (oferta, producto) =>
+    (!oferta.slug || oferta.slug.test(producto.slug)) &&
+    (!oferta.categoria || producto.categoria === oferta.categoria) &&
+    (!oferta.precioHasta || producto.precioCobrado <= oferta.precioHasta) &&
+    producto.estado === ESTADOS.disponible &&
+    producto.precioCobrado > oferta.precio;
   return CONFIG.ofertasPorCantidad
     .map((oferta) => ({
+      id: oferta.id || "",
       nombre: oferta.nombre,
+      ...(oferta.femenino ? { femenino: true } : {}),
       buscar: oferta.buscar || "",
+      ...(oferta.enlace ? { enlace: oferta.enlace } : {}),
       desde: oferta.desde,
       precio: oferta.precio,
       slugs: Object.values(productos)
-        .filter(
-          (producto) =>
-            oferta.slug.test(producto.slug) &&
-            producto.estado === ESTADOS.disponible &&
-            producto.precioCobrado > oferta.precio,
-        )
+        .filter((producto) => entra(oferta, producto))
         .map((producto) => producto.slug),
     }))
     .filter((oferta) => oferta.slugs.length > 0);

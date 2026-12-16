@@ -328,7 +328,19 @@ export function Catalogo({
               {opcion.texto}
             </button>
           ))}
+          <Link href="/bulk" className="chip bg-amarillo">
+            Creá tu bulk
+          </Link>
         </nav>
+
+        {categoria === SUELTAS ? (
+          <Link
+            href="/bulk"
+            className="mb-2 block min-h-11 content-center font-bold text-azul underline"
+          >
+            ¿Vas a llevar varias? Creá tu bulk y te salen más baratas
+          </Link>
+        ) : null}
 
         {categoria === "Caja misteriosa" ? (
           <Link

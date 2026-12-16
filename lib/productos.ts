@@ -244,6 +244,18 @@ export const disponibles = () =>
 
 export const conFoto = (producto: Producto) => producto.fotos.length > 0;
 
+/**
+ * Creá tu bulk: las cartas sueltas de ₡500 o menos. Es la misma regla de la oferta
+ * "bulk" de apps-script/Pedidos.gs, pero aquí solo sirve para armar la página antes
+ * de que conteste la hoja. La lista de verdad y el precio los anuncia la hoja.
+ */
+export const BULK = { categoria: "Carta suelta (single)", precioHasta: 500 };
+
+export const entraAlBulk = (producto: Producto) =>
+  producto.categoria === BULK.categoria && producto.precio <= BULK.precioHasta;
+
+export const cartasDelBulk = () => disponibles().filter(entraAlBulk);
+
 const SELLADOS = [
   "ETB",
   "Booster box",

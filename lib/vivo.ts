@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import type { Estado, Producto } from "./productos";
-import { PEDIDOS_ESPECIALES, PEDIDOS_URL } from "./tienda";
+import { buscarProducto, type Estado, type Producto } from "./productos";
+import { PEDIDOS_ESPECIALES, PEDIDOS_URL, TIENDA_ABIERTA } from "./tienda";
 
 type Inventario = Record<
   string,
@@ -19,13 +19,60 @@ type Inventario = Record<
 
 /** Precio especial por llevar varias unidades. La anuncia la hoja, que es la que cobra. */
 export type Oferta = {
+  /** "bulk" es Creá tu bulk. Un servidor viejo no lo manda. */
+  id?: string;
   nombre: string;
+  /** Para escribir "cada una" en vez de "cada uno". */
+  femenino?: boolean;
   desde: number;
   precio: number;
   slugs: string[];
   /** Lo que se escribe en el buscador del catálogo para encontrarlos. */
   buscar?: string;
+  /** Página propia de la oferta, como /bulk. Manda sobre `buscar`. */
+  enlace?: string;
 };
+
+export const ID_BULK = "bulk";
+
+/** "cada uno" o "cada una", según la oferta. */
+export const cadaUno = (oferta: Pick<Oferta, "femenino">) =>
+  oferta.femenino ? "cada una" : "cada uno";
+
+/** A dónde manda "Ver cuáles hay" de una oferta. */
+export function enlaceDeOferta(oferta: Oferta) {
+  if (oferta.enlace) return oferta.enlace;
+  return oferta.buscar ? `/catalogo?q=${encodeURIComponent(oferta.buscar)}` : "";
+}
+
+/**
+ * Solo para revisar el bulk en la dirección de prueba antes de pegar el script:
+ * con NEXT_PUBLIC_BULK_DE_PRUEBA=si y la tienda en demo (sin cobrar nada), la
+ * página arma la oferta con la misma regla que Pedidos.gs. En pokedeke.store
+ * nunca corre: ahí la oferta siempre la anuncia la hoja.
+ */
+const BULK_DE_PRUEBA =
+  process.env.NEXT_PUBLIC_BULK_DE_PRUEBA === "si" && !TIENDA_ABIERTA;
+
+function bulkDePrueba(productos: Inventario): Oferta {
+  return {
+    id: ID_BULK,
+    nombre: "cartas del bulk",
+    femenino: true,
+    enlace: "/bulk",
+    desde: 5,
+    precio: 300,
+    slugs: Object.entries(productos)
+      .filter(
+        ([slug, dato]) =>
+          buscarProducto(slug)?.categoria === "Carta suelta (single)" &&
+          dato.estado === "Disponible" &&
+          dato.precio <= 500 &&
+          dato.precio > 300,
+      )
+      .map(([slug]) => slug),
+  };
+}
 
 const SIN_OFERTAS: Oferta[] = [];
 
@@ -51,6 +98,9 @@ export async function refrescarInventario() {
     ofertas = Array.isArray(datos.ofertas)
       ? (datos.ofertas as Oferta[])
       : SIN_OFERTAS;
+    if (BULK_DE_PRUEBA && !ofertas.some((oferta) => oferta.id === ID_BULK)) {
+      ofertas = [...ofertas, bulkDePrueba(inventario)];
+    }
     version = datos.version ?? "";
     oyentes.forEach((oyente) => oyente());
   } catch {
@@ -155,4 +205,13 @@ export function useAgotadosAlFinal(productos: Producto[]) {
 export function useProductoVivo(producto: Producto) {
   const vivo = useInventarioVivo();
   return useMemo(() => conDatosVivos(producto, vivo), [producto, vivo]);
+}
+
+/** La oferta del bulk tal como la anuncia la hoja, o null si hoy no está. */
+export function useOfertaBulk() {
+  const vigentes = useOfertasVivas();
+  return useMemo(
+    () => vigentes.find((oferta) => oferta.id === ID_BULK) ?? null,
+    [vigentes],
+  );
 }

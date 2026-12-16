@@ -36,6 +36,19 @@ export const TIENDA_ABIERTA =
 export const LEMA = "Del mezzanine a tu colección";
 
 /**
+ * Navidad: nieve, luces en el toldo, Deke con gorro y el cintillo de arriba. Se
+ * prende y se apaga sola con la fecha del teléfono de cada quien, sin volver a
+ * publicar. Para quitarla antes, poné en `hasta` una fecha que ya pasó.
+ */
+export const NAVIDAD = {
+  desde: Date.parse("2026-12-01T00:00:00-06:00"),
+  hasta: Date.parse("2027-01-07T00:00:00-06:00"),
+};
+
+export const esNavidad = (ahora = Date.now()) =>
+  ahora >= NAVIDAD.desde && ahora < NAVIDAD.hasta;
+
+/**
  * Lo más caro que sale en Destacados y arriba en la portada. Las cartas de cientos
  * de miles de colones siguen en el catálogo, pero de entrada asustan.
  */

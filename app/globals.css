@@ -1727,3 +1727,241 @@ body {
     break-inside: avoid;
   }
 }
+
+/*
+ * Navidad (components/Navidad.tsx). Todo cuelga de html[data-navidad], que pone
+ * el script de app/layout.tsx según la fecha: fuera de temporada nada de esto se
+ * ve. No cambia colores ni mueve nada del rótulo, solo le pone adornos encima.
+ */
+@layer components {
+  .cintillo-navidad,
+  .luces-navidad,
+  .deke-gorro {
+    display: none;
+  }
+
+  html[data-navidad] .cintillo-navidad {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 6px 14px;
+    background: var(--color-verde);
+    border-bottom: 3px solid var(--color-tinta);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  html[data-navidad] .cintillo-navidad:hover {
+    background: var(--color-verde-oscuro);
+  }
+
+  .cintillo-estrella {
+    color: var(--color-amarillo);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  /* El gorro de Deke se sale por arriba del dibujo. */
+  html[data-navidad] .deke-gorro {
+    display: inline;
+  }
+
+  html[data-navidad] svg[data-deke] {
+    overflow: visible;
+  }
+
+  /* Más espacio debajo del toldo para que las luces no topen con el título. */
+  html[data-navidad] .toldo {
+    margin-bottom: 30px;
+  }
+
+  /* Un cable que cuelga entre foco y foco, a lo largo de las ondas del toldo. */
+  html[data-navidad] .luces-navidad {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    height: 30px;
+    overflow: hidden;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='10'%3E%3Cpath d='M0 1.5Q13 10 26 1.5' fill='none' stroke='%23141414' stroke-width='2'/%3E%3C/svg%3E")
+      0 0 / 26px 10px repeat-x;
+    pointer-events: none;
+  }
+
+  .foco {
+    position: relative;
+    flex: 0 0 26px;
+    height: 100%;
+    --foco: var(--color-rojo);
+  }
+
+  .foco:nth-child(4n + 2) {
+    --foco: var(--color-verde);
+  }
+
+  .foco:nth-child(4n + 3) {
+    --foco: #fff;
+  }
+
+  .foco:nth-child(4n + 4) {
+    --foco: var(--color-azul);
+  }
+
+  /* El sócate, pegado al cable. */
+  .foco::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 6px;
+    height: 5px;
+    margin-left: -3px;
+    background: var(--color-tinta);
+    border-radius: 1px;
+  }
+
+  /* El foco, que titila. */
+  .foco::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 10px;
+    height: 14px;
+    margin-left: -5px;
+    background: var(--foco);
+    border: 2px solid var(--color-tinta);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    box-shadow: 0 0 8px 1px var(--foco);
+    animation: titilar 1.8s ease-in-out infinite alternate;
+  }
+
+  .foco:nth-child(2n)::after {
+    animation-delay: -0.9s;
+  }
+
+  .foco:nth-child(3n)::after {
+    animation-duration: 2.4s;
+  }
+
+  /* La nieve cae detrás del rótulo y por encima de lo demás, sin atajar toques. */
+  .nieve {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .nieve > span {
+    position: absolute;
+    top: -12px;
+    left: var(--x);
+    width: var(--t);
+    height: var(--t);
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5px rgb(20 55 168 / 0.3);
+    opacity: 0.92;
+    animation:
+      caer-copo var(--d) linear var(--r) infinite,
+      mecer-copo 3.2s ease-in-out var(--r) infinite alternate;
+    will-change: translate, transform;
+  }
+
+  /* En el teléfono, menos copos. */
+  @media (max-width: 639px) {
+    .nieve > span:nth-child(n + 15) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nieve {
+      display: none;
+    }
+  }
+}
+
+@keyframes titilar {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes caer-copo {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 calc(100vh + 24px);
+  }
+}
+
+@keyframes mecer-copo {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--s));
+  }
+}
+
+/* Creá tu bulk (components/CreaTuBulk.tsx). */
+@layer components {
+  /* Se queda pegada abajo mientras se escogen cartas, encima de la barra del teléfono. */
+  .contador-bulk {
+    position: sticky;
+    /* Por encima del sobre que sobresale de la barra del teléfono. */
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--color-azul);
+    border: 3px solid var(--color-tinta);
+    border-radius: 10px;
+    box-shadow: var(--shadow-dura);
+    color: #fff;
+  }
+
+  /* En compu va al centro, lejos de Deke, que se asoma en la esquina. */
+  @media (min-width: 1024px) {
+    .contador-bulk {
+      bottom: 16px;
+      width: 100%;
+      max-width: 720px;
+      margin-inline: auto;
+      padding: 12px 16px;
+    }
+  }
+
+  /* Una ranura por carta que pide la oferta: se llenan como un álbum. */
+  .ranura-bulk {
+    width: 20px;
+    height: 27px;
+    border: 2px dashed rgb(255 255 255 / 0.7);
+    border-radius: 4px;
+  }
+
+  .ranura-bulk[data-llena] {
+    background: var(--color-amarillo);
+    border: 2px solid var(--color-tinta);
+    animation: pegar 360ms cubic-bezier(0.3, 0.9, 0.4, 1) both;
+  }
+}

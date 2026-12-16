@@ -14,6 +14,26 @@ function Ojo({ x }: { x: number }) {
   );
 }
 
+/**
+ * Gorro de Santa. Siempre va en el dibujo, pero el CSS solo lo muestra con
+ * `html[data-navidad]` (ver components/Navidad.tsx). Se sale un poco por arriba
+ * del dibujo: en Navidad el SVG de Deke deja ver lo que sobresale.
+ */
+function GorroNavidad() {
+  const borde = { stroke: "#141414", strokeWidth: 4, strokeLinejoin: "round" as const };
+  return (
+    <g className="deke-gorro">
+      <path
+        d="M24 20C30-4 54-22 82-16c16 3 26 15 28 32l-12 3c-3-8-8-12-14-12l2 13Z"
+        fill="#C8201A"
+        {...borde}
+      />
+      <rect x="12" y="8" width="96" height="17" rx="8.5" fill="#FFFFFF" {...borde} />
+      <circle cx="104" cy="23" r="8.5" fill="#FFFFFF" {...borde} />
+    </g>
+  );
+}
+
 export function Deke({
   animo = "feliz",
   className = "",
@@ -77,6 +97,7 @@ export function Deke({
       {animo === "feliz" || animo === "guino" ? (
         <path d="M47 81q13 15 26 0" {...trazo} />
       ) : null}
+      <GorroNavidad />
     </svg>
   );
 }

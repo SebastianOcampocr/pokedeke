@@ -20,7 +20,13 @@ import {
 } from "@/lib/productos";
 import { CondicionesEspeciales, cuandoSeEntrega } from "./PedidoEspecial";
 import { enlaceCompartir, enlaceWhatsApp, TIENDA } from "@/lib/tienda";
-import { useOfertaDe, useProductoVivo } from "@/lib/vivo";
+import {
+  cadaUno,
+  enlaceDeOferta,
+  ID_BULK,
+  useOfertaDe,
+  useProductoVivo,
+} from "@/lib/vivo";
 import { volarAlCarrito } from "@/lib/volar";
 import { BotonAvisame } from "./BotonAvisame";
 import { BotonFavorito } from "./BotonFavorito";
@@ -192,8 +198,17 @@ export function PrecioYStock({ producto: guardado }: { producto: Producto }) {
       {oferta && !agotado ? (
         <p className="mb-3 rounded-md bg-crema p-3 text-[15px] leading-snug font-medium">
           <strong>Oferta:</strong> llevando {oferta.desde} o más{" "}
-          {oferta.nombre}, cada uno te queda en{" "}
-          <strong>{colones(oferta.precio)}</strong>. Podés combinarlos.
+          {oferta.nombre}, {cadaUno(oferta)} te queda en{" "}
+          <strong>{colones(oferta.precio)}</strong>. Podés
+          {oferta.femenino ? " combinarlas" : " combinarlos"}.
+          {oferta.id === ID_BULK ? (
+            <>
+              {" "}
+              <Link href={enlaceDeOferta(oferta)} className="font-bold underline">
+                Creá tu bulk
+              </Link>
+            </>
+          ) : null}
         </p>
       ) : null}
     </>

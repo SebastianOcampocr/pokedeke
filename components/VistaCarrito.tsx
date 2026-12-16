@@ -16,7 +16,13 @@ import {
   muestraCantidad,
 } from "@/lib/productos";
 import { CUPONES } from "@/lib/tienda";
-import { useInventarioVivo, useOfertasVivas } from "@/lib/vivo";
+import {
+  cadaUno,
+  enlaceDeOferta,
+  ID_BULK,
+  useInventarioVivo,
+  useOfertasVivas,
+} from "@/lib/vivo";
 import { AgregarRapido } from "./AgregarRapido";
 import { BarraEnvio } from "./BarraEnvio";
 import { Cantidad } from "./Cantidad";
@@ -176,15 +182,12 @@ function FaltaParaOferta({ lineas }: { lineas: LineaCarrito[] }) {
         key={oferta.nombre}
         className="rounded-md bg-crema p-3 text-[15px] leading-snug font-medium"
       >
-        Llevá {faltan === 1 ? "1 más" : `${faltan} más`} de los{" "}
-        {oferta.nombre} y cada uno te queda en{" "}
-        <strong>{colones(oferta.precio)}</strong>.{" "}
-        {oferta.buscar ? (
-          <Link
-            href={`/catalogo?q=${encodeURIComponent(oferta.buscar)}`}
-            className="font-bold underline"
-          >
-            Ver cuáles hay
+        Llevá {faltan === 1 ? "1 más" : `${faltan} más`} de{" "}
+        {oferta.femenino ? "las" : "los"} {oferta.nombre} y {cadaUno(oferta)}{" "}
+        te queda en <strong>{colones(oferta.precio)}</strong>.{" "}
+        {enlaceDeOferta(oferta) ? (
+          <Link href={enlaceDeOferta(oferta)} className="font-bold underline">
+            {oferta.id === ID_BULK ? "Seguir armando tu bulk" : "Ver cuáles hay"}
           </Link>
         ) : null}
       </p>,

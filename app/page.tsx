@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { BandaBulk } from "@/components/CreaTuBulk";
 import { BotonGrupo, Cinta } from "@/components/Estructura";
 import { FotoProducto } from "@/components/FotoProducto";
 import { Deke } from "@/components/Deke";
@@ -298,6 +299,7 @@ export default function Inicio() {
             enlace="/catalogo"
             productos={destacados}
           />
+          <BandaBulk />
           {presupuestos.length > 1 ? (
             <section className="flex flex-col gap-3">
               <Revelar efecto="sello">

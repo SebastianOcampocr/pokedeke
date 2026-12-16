@@ -16,10 +16,12 @@ import { EnlaceFavoritos } from "./BotonFavorito";
 import { Buscador } from "./Buscador";
 import { Deke } from "./Deke";
 import { IconoChat } from "./Iconos";
+import { CintilloNavidad, LucesNavidad } from "./Navidad";
 import { Revelar } from "./Revelar";
 
 const ENLACES = [
   { href: "/catalogo", texto: "Catálogo" },
+  { href: "/bulk", texto: "Bulk" },
   { href: "/sobre", texto: "Sobre del día" },
   { href: "/caja-compartida", texto: "Caja compartida" },
   { href: "/busca", texto: "Lo buscamos" },
@@ -46,6 +48,7 @@ function LogoAnimado() {
 export function Encabezado() {
   return (
     <>
+      <CintilloNavidad />
       {TIENDA_ABIERTA ? null : (
         <p className="relative z-10 bg-tinta px-4 py-1.5 text-center text-xs font-medium text-white">
           Demo: los pedidos son de prueba. No se cobra nada.
@@ -74,7 +77,9 @@ export function Encabezado() {
           </div>
         </div>
       </header>
-      <div className="toldo" aria-hidden="true" />
+      <div className="toldo" aria-hidden="true">
+        <LucesNavidad />
+      </div>
     </>
   );
 }
@@ -118,6 +123,9 @@ export function PiePagina() {
           </Link>
           <Link href="/sobre" className="min-h-11 content-center underline-offset-4 hover:underline">
             Sobre del día
+          </Link>
+          <Link href="/bulk" className="min-h-11 content-center underline-offset-4 hover:underline">
+            Creá tu bulk
           </Link>
           <Link href="/caja-compartida" className="min-h-11 content-center underline-offset-4 hover:underline">
             Caja compartida
@@ -214,6 +222,7 @@ const CINTA = [
   "Retiro en Edificio Omni",
   "Correos a todo el país",
   "Envío entre tiendas",
+  "Creá tu bulk",
   "Envío gratis desde ₡50 000",
   "Pagá con SINPE Móvil",
   "Pagá con tarjeta",
