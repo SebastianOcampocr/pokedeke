@@ -7,6 +7,7 @@ import { FotoProducto } from "@/components/FotoProducto";
 import { Deke } from "@/components/Deke";
 import { Busca } from "@/components/Busca";
 import { Letrero } from "@/components/Letrero";
+import { RegaloNavidad, TextoNavidad } from "@/components/Navidad";
 import { Opiniones } from "@/components/Opiniones";
 import { ComoFunciona, ElMezzanine, QueBuscas } from "@/components/Marca";
 import { Proximamente } from "@/components/Proximamente";
@@ -41,12 +42,15 @@ function Seccion({
   enlace,
   productos,
   texto,
+  navidad,
   children,
 }: {
   titulo: string;
   enlace: string;
   productos: Producto[];
   texto?: string;
+  /** Título y texto que se ven en vez de los normales mientras es Navidad. */
+  navidad?: { titulo: string; texto: string };
   /** Va debajo de los productos. */
   children?: ReactNode;
 }) {
@@ -56,8 +60,8 @@ function Seccion({
     <section className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-4">
         <Revelar efecto="sello">
-          <h2 className="font-display text-[22px] text-rojo md:text-3xl">
-            {titulo}
+          <h2 className="titulo-seccion font-display text-[22px] text-rojo md:text-3xl">
+            {navidad ? <TextoNavidad normal={titulo} navidad={navidad.titulo} /> : titulo}
           </h2>
         </Revelar>
         <Link
@@ -68,7 +72,9 @@ function Seccion({
         </Link>
       </div>
       {texto ? (
-        <p className="-mt-2 max-w-2xl leading-snug font-medium">{texto}</p>
+        <p className="-mt-2 max-w-2xl leading-snug font-medium">
+          {navidad ? <TextoNavidad normal={texto} navidad={navidad.texto} /> : texto}
+        </p>
       ) : null}
       <RejillaProductos productos={productos} />
       {children}
@@ -138,6 +144,8 @@ function VitrinaHero() {
           </Link>
         );
       })}
+      {/* Deke va de último: -space-x-3 le mueve el margen a todos menos al último. */}
+      <RegaloNavidad className="absolute -bottom-5 -left-1 z-20 h-11 -rotate-6 lg:-bottom-8 lg:-left-4 lg:h-16" />
       <Deke
         animo="guino"
         className="deke absolute -right-1 -bottom-6 z-20 h-14 lg:-right-3 lg:-bottom-9 lg:h-20"
@@ -303,7 +311,7 @@ export default function Inicio() {
           {presupuestos.length > 1 ? (
             <section className="flex flex-col gap-3">
               <Revelar efecto="sello">
-                <h2 className="font-display text-[22px] text-rojo md:text-3xl">
+                <h2 className="titulo-seccion font-display text-[22px] text-rojo md:text-3xl">
                   ¿Cuánto querés gastar?
                 </h2>
               </Revelar>
@@ -343,6 +351,10 @@ export default function Inicio() {
             enlace="/catalogo?precio=regalos"
             productos={regalos}
             texto="Ideas para regalar que ya están en el mezzanine."
+            navidad={{
+              titulo: "Regalos de Navidad de ₡10 000 a ₡25 000",
+              texto: "Para dejar debajo del árbol: ya están en el mezzanine, listos para enviar.",
+            }}
           />
           <Seccion
             titulo="Lo más visto"

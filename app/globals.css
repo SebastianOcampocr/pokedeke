@@ -1717,6 +1717,10 @@ body {
   main > div {
     border-top: 0 !important;
   }
+  /* La nieve de Navidad no se imprime. */
+  .nieve-arriba::before {
+    display: none !important;
+  }
   main > div > div {
     padding: 0 !important;
     min-height: 0 !important;
@@ -1731,15 +1735,47 @@ body {
 /*
  * Navidad (components/Navidad.tsx). Todo cuelga de html[data-navidad], que pone
  * el script de app/layout.tsx según la fecha: fuera de temporada nada de esto se
- * ve. No cambia colores ni mueve nada del rótulo, solo le pone adornos encima.
+ * ve. No cambia el amarillo ni mueve nada del rótulo, solo le pone adornos.
+ * Los dibujos son propios: nieve, acebo, pinos, esferas y un regalo.
  */
+:root {
+  /* Nieve acumulada sobre una raya: se repite a lo ancho. */
+  --nieve-deriva: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Cpath d='M0 16V11C9 5 17 5 25 9S41 3 51 7S68 12 76 8S90 2 100 7S114 12 120 11V16Z' fill='%23fff'/%3E%3Cpath d='M0 11C9 5 17 5 25 9S41 3 51 7S68 12 76 8S90 2 100 7S114 12 120 11' fill='none' stroke='%23141414' stroke-width='2.5'/%3E%3C/svg%3E");
+  /* Un montoncito de nieve encima de algo: se estira a lo ancho sin engordar la raya. */
+  --nieve-tapa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 16C3 10 6 7 12 8C18 2 29 2 36 6C46 1 60 2 68 7C78 2 92 2 100 6C110 1 124 2 132 7C142 2 156 3 164 6C174 2 188 4 192 8C196 10 197 13 197 16Z' fill='%23fff' stroke='%23141414' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  /* Copo de seis puntas. */
+  --nieve-copo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5M-2.5-7.5L0-5L2.5-7.5M-2.5 7.5L0 5L2.5 7.5'/%3E%3C/g%3E%3C/svg%3E");
+  /* Ramita de acebo para los títulos. */
+  --acebo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cg stroke='%23141414' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 17C14 6 6 4 2 8c3 1 4 3 3 5 3-1 5 1 5 3 3-2 6-1 10 1Z' fill='%230e7c43'/%3E%3Cpath d='M20 17C26 6 34 4 38 8c-3 1-4 3-3 5-3-1-5 1-5 3-3-2-6-1-10 1Z' fill='%230e7c43'/%3E%3Ccircle cx='15.5' cy='20' r='4' fill='%23c8201a'/%3E%3Ccircle cx='24.5' cy='20' r='4' fill='%23c8201a'/%3E%3Ccircle cx='20' cy='14' r='4' fill='%23c8201a'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Copos quietos y clarititos sobre el amarillo. Va fuera de las capas porque el
+   amarillo del body tampoco está en una. */
+html[data-navidad] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg stroke='%23fff' stroke-width='2.4' stroke-linecap='round' opacity='.55' fill='none'%3E%3Cpath d='M34 20v28M21.9 27l24.2 14M21.9 41l24.2-14'/%3E%3Cpath d='M128 104v20M119.3 109l17.4 10M119.3 119l17.4-10'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.6'%3E%3Ccircle cx='96' cy='34' r='2.5'/%3E%3Ccircle cx='40' cy='130' r='3'/%3E%3Ccircle cx='160' cy='160' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
 @layer components {
   .cintillo-navidad,
   .luces-navidad,
-  .deke-gorro {
+  .esferas-navidad,
+  .deke-gorro,
+  .regalo-navidad,
+  .paisaje-navidad,
+  .solo-navidad {
     display: none;
   }
 
+  /* Textos que cambian en Navidad (TextoNavidad y la cinta). */
+  html[data-navidad] .sin-navidad {
+    display: none;
+  }
+
+  html[data-navidad] span.solo-navidad {
+    display: inline;
+  }
+
+  /* Franja verde con orilla de bastón de caramelo. */
   html[data-navidad] .cintillo-navidad {
     position: relative;
     z-index: 10;
@@ -1747,9 +1783,12 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 40px;
-    padding: 6px 14px;
-    background: var(--color-verde);
+    min-height: 44px;
+    padding: 6px 14px 12px;
+    background:
+      repeating-linear-gradient(-45deg, var(--color-rojo) 0 8px, #fff 8px 16px)
+        bottom / 100% 6px no-repeat,
+      var(--color-verde);
     border-bottom: 3px solid var(--color-tinta);
     color: #fff;
     font-size: 14px;
@@ -1760,13 +1799,17 @@ body {
   }
 
   html[data-navidad] .cintillo-navidad:hover {
-    background: var(--color-verde-oscuro);
+    background:
+      repeating-linear-gradient(-45deg, var(--color-rojo) 0 8px, #fff 8px 16px)
+        bottom / 100% 6px no-repeat,
+      var(--color-verde-oscuro);
   }
 
   .cintillo-estrella {
     color: var(--color-amarillo);
     font-size: 18px;
     line-height: 1;
+    animation: titilar 1.4s ease-in-out infinite alternate;
   }
 
   /* El gorro de Deke se sale por arriba del dibujo. En el comprobante no va. */
@@ -1782,23 +1825,23 @@ body {
     overflow: visible;
   }
 
-  /* Más espacio debajo del toldo para que las luces no topen con el título. */
+  /* Más espacio debajo del toldo para que la guirnalda no tope con el título. */
   html[data-navidad] .toldo {
     margin-bottom: 30px;
   }
 
-  /* Un cable que cuelga entre foco y foco, a lo largo de las ondas del toldo. */
+  /* Guirnalda verde que cuelga entre foco y foco, a lo largo de las ondas del toldo. */
   html[data-navidad] .luces-navidad {
     position: absolute;
-    top: calc(100% + 6px);
+    top: calc(100% + 5px);
     right: 0;
     left: 0;
     z-index: 1;
     display: flex;
     height: 30px;
     overflow: hidden;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='10'%3E%3Cpath d='M0 1.5Q13 10 26 1.5' fill='none' stroke='%23141414' stroke-width='2'/%3E%3C/svg%3E")
-      0 0 / 26px 10px repeat-x;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12'%3E%3Cpath d='M0 2.5Q13 12 26 2.5' fill='none' stroke='%23141414' stroke-width='6'/%3E%3Cpath d='M0 2.5Q13 12 26 2.5' fill='none' stroke='%230e7c43' stroke-width='3'/%3E%3C/svg%3E")
+      0 0 / 26px 12px repeat-x;
     pointer-events: none;
   }
 
@@ -1810,7 +1853,7 @@ body {
   }
 
   .foco:nth-child(4n + 2) {
-    --foco: var(--color-verde);
+    --foco: var(--color-amarillo);
   }
 
   .foco:nth-child(4n + 3) {
@@ -1821,11 +1864,11 @@ body {
     --foco: var(--color-azul);
   }
 
-  /* El sócate, pegado al cable. */
+  /* El sócate, pegado a la guirnalda. */
   .foco::before {
     content: "";
     position: absolute;
-    top: 5px;
+    top: 6px;
     left: 50%;
     width: 6px;
     height: 5px;
@@ -1838,7 +1881,7 @@ body {
   .foco::after {
     content: "";
     position: absolute;
-    top: 9px;
+    top: 10px;
     left: 50%;
     width: 10px;
     height: 14px;
@@ -1846,7 +1889,7 @@ body {
     background: var(--foco);
     border: 2px solid var(--color-tinta);
     border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-    box-shadow: 0 0 8px 1px var(--foco);
+    box-shadow: 0 0 9px 2px var(--foco);
     animation: titilar 1.8s ease-in-out infinite alternate;
   }
 
@@ -1858,7 +1901,149 @@ body {
     animation-duration: 2.4s;
   }
 
-  /* La nieve cae detrás de todo: se ve sobre el amarillo y nunca tapa textos ni botones. */
+  /* Esferas colgando a los lados, solo donde sobra pantalla a los costados. */
+  @media (min-width: 1340px) {
+    html[data-navidad] .esferas-navidad {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: block;
+      height: 0;
+      pointer-events: none;
+    }
+  }
+
+  .esfera {
+    position: absolute;
+    top: 0;
+    width: 26px;
+    height: calc(var(--largo) + 26px);
+    /* El hilo y la tapita de la esfera. */
+    background:
+      linear-gradient(var(--color-tinta), var(--color-tinta)) 50% 0 / 2px
+        var(--largo) no-repeat,
+      linear-gradient(var(--color-tinta), var(--color-tinta)) 50%
+        calc(var(--largo) - 5px) / 10px 7px no-repeat;
+    transform-origin: 50% 0;
+    animation: mecer-esfera 3.4s ease-in-out infinite alternate;
+  }
+
+  .esfera::after {
+    content: "";
+    position: absolute;
+    top: var(--largo);
+    left: 0;
+    width: 26px;
+    height: 26px;
+    background:
+      radial-gradient(circle at 34% 34%, rgb(255 255 255 / 0.85) 0 3px, transparent 3.5px),
+      var(--esfera);
+    border: 3px solid var(--color-tinta);
+    border-radius: 50%;
+    box-shadow: 2px 2px 0 var(--color-tinta);
+  }
+
+  /* Nieve acumulada sobre la raya negra de arriba (zonas blancas, pie de página,
+     cinta). Va en el flujo y no ocupa lugar: sube lo que mide y baja lo mismo. */
+  html[data-navidad] .nieve-arriba::before,
+  html[data-navidad] .cinta::before {
+    content: "";
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 16px;
+    margin-top: calc(-16px - var(--arriba, 3px));
+    margin-bottom: var(--arriba, 3px);
+    background: var(--nieve-deriva) 0 0 / 120px 16px repeat-x;
+    pointer-events: none;
+  }
+
+  /* La cinta corta lo que se sale a los lados, pero deja ver la nieve de arriba. */
+  html[data-navidad] .cinta {
+    --arriba: 12px;
+    overflow: visible;
+    overflow-x: clip;
+    background: var(--color-rojo);
+  }
+
+  html[data-navidad] .cinta-pista.solo-navidad {
+    display: flex;
+  }
+
+  /* También sobre la barra de abajo del teléfono, detrás del sobre que se asoma. */
+  html[data-navidad] .barra-inferior::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 3px);
+    left: 0;
+    z-index: -1;
+    height: 16px;
+    background: var(--nieve-deriva) 0 0 / 120px 16px repeat-x;
+    pointer-events: none;
+  }
+
+  /* Un montoncito de nieve encima del logo y de cada tarjeta de producto. */
+  html[data-navidad] .logo::before,
+  html[data-navidad] .tapa-nieve::before {
+    content: "";
+    position: absolute;
+    right: 6px;
+    bottom: calc(100% + 1px);
+    left: 6px;
+    height: 12px;
+    background: var(--nieve-tapa) 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  html[data-navidad] .tapa-nieve::before {
+    right: 10%;
+    left: 10%;
+    height: 14px;
+  }
+
+  /* Ramita de acebo al lado de los títulos de la portada. */
+  html[data-navidad] .titulo-seccion::after {
+    content: "";
+    display: inline-block;
+    width: 1.25em;
+    height: 0.9em;
+    margin-left: 0.3em;
+    vertical-align: -0.05em;
+    background: var(--acebo) center / contain no-repeat;
+  }
+
+  /* El regalo de la portada, al lado de las cajas. */
+  html[data-navidad] .regalo-navidad {
+    display: block;
+    filter: drop-shadow(2px 2px 0 var(--color-tinta));
+    animation: regalo-brinca 2.6s ease-in-out infinite;
+  }
+
+  /* Pinos y nieve al final del pie de página. */
+  html[data-navidad] .paisaje-navidad {
+    display: block;
+  }
+
+  .paisaje-pinos {
+    height: 74px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='74'%3E%3Cg stroke='%23141414' stroke-width='3' stroke-linejoin='round'%3E%3Crect x='36' y='56' width='8' height='12' fill='%237a4a22'/%3E%3Cpath d='M40 8L52 24H47L58 40H51L62 58H18L29 40H22L33 24H28Z' fill='%230e7c43'/%3E%3Cpath d='M40 1l2.4 4.8 5.3.8-3.8 3.7.9 5.3L40 13.1l-4.8 2.5.9-5.3-3.8-3.7 5.3-.8Z' fill='%23ffce1f' stroke-width='2'/%3E%3Crect x='125' y='60' width='6' height='10' fill='%237a4a22'/%3E%3Cpath d='M128 26L137 38H133L141 50H136L144 62H112L120 50H115L123 38H119Z' fill='%230e7c43'/%3E%3Crect x='201' y='58' width='8' height='10' fill='%237a4a22'/%3E%3Cpath d='M205 16L215 30H210L220 44H214L224 60H186L196 44H190L200 30H195Z' fill='%230e7c43'/%3E%3C/g%3E%3Cg fill='%23c8201a' stroke='%23141414' stroke-width='1.5'%3E%3Ccircle cx='34' cy='34' r='3'/%3E%3Ccircle cx='48' cy='50' r='3'/%3E%3Ccircle cx='131' cy='46' r='2.5'/%3E%3Ccircle cx='199' cy='40' r='3'/%3E%3Ccircle cx='212' cy='54' r='3'/%3E%3C/g%3E%3Cpath d='M0 74V66C40 58 80 60 110 66S180 72 220 64S250 62 260 66V74Z' fill='%23fff'/%3E%3Cpath d='M0 66C40 58 80 60 110 66S180 72 220 64S250 62 260 66' fill='none' stroke='%23141414' stroke-width='3'/%3E%3C/svg%3E")
+      0 100% / 260px 74px repeat-x;
+  }
+
+  .paisaje-texto {
+    padding: 2px 16px 18px;
+    background: #fff;
+    color: var(--color-azul);
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* La nieve que cae: la de atrás se ve sobre el amarillo y nunca tapa nada; la
+     del frente son pocos copos que no agarran clics. */
   .nieve {
     position: fixed;
     inset: 0;
@@ -1867,25 +2052,46 @@ body {
     pointer-events: none;
   }
 
+  .nieve-frente {
+    z-index: 15;
+  }
+
   .nieve > span {
     position: absolute;
-    top: -12px;
+    top: -24px;
     left: var(--x);
     width: var(--t);
     height: var(--t);
     background: #fff;
     border-radius: 50%;
     box-shadow: 0 0 0 1.5px rgb(20 55 168 / 0.3);
-    opacity: 0.92;
+    opacity: 0.95;
     animation:
       caer-copo var(--d) linear var(--r) infinite,
       mecer-copo 3.2s ease-in-out var(--r) infinite alternate;
     will-change: translate, transform;
   }
 
+  /* Algunos de atrás son copos de seis puntas, más grandes. */
+  .nieve:not(.nieve-frente) > span:nth-child(4n + 2) {
+    width: calc(var(--t) * 2.2);
+    height: calc(var(--t) * 2.2);
+    background: var(--nieve-copo) center / contain no-repeat;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .nieve-frente > span {
+    opacity: 0.9;
+    box-shadow:
+      0 0 0 1.5px rgb(20 55 168 / 0.35),
+      0 1px 3px rgb(20 20 20 / 0.2);
+  }
+
   /* En el teléfono, menos copos. */
   @media (max-width: 639px) {
-    .nieve > span:nth-child(n + 15) {
+    .nieve:not(.nieve-frente) > span:nth-child(n + 19),
+    .nieve-frente > span:nth-child(n + 7) {
       display: none;
     }
   }
@@ -1911,7 +2117,7 @@ body {
     translate: 0 0;
   }
   to {
-    translate: 0 calc(100vh + 24px);
+    translate: 0 calc(100vh + 48px);
   }
 }
 
@@ -1921,6 +2127,29 @@ body {
   }
   to {
     transform: translateX(var(--s));
+  }
+}
+
+@keyframes mecer-esfera {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+
+@keyframes regalo-brinca {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(-7px);
+  }
+  90% {
+    transform: translateY(0);
   }
 }
 

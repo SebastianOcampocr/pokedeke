@@ -138,7 +138,7 @@ export function TarjetaProducto({
 
   return (
     <article
-      className={`marco relative flex h-full items-center gap-3.5 p-3 lg:flex-col lg:items-stretch ${
+      className={`tapa-nieve marco relative flex h-full items-center gap-3.5 p-3 lg:flex-col lg:items-stretch ${
         agotado ? "bg-gris-claro" : "tarjeta"
       }`}
     >

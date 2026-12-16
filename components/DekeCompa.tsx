@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { crearAlmacen } from "@/lib/almacen";
 import { lanzarConfeti } from "@/lib/confeti";
 import { ganarLogro } from "@/lib/logros";
+import { esNavidad } from "@/lib/tienda";
 import { Deke } from "./Deke";
 import { IconoEquis } from "./Iconos";
 
@@ -59,6 +60,17 @@ const INICIO: Dicho = {
   enlace: { href: "/sobre", texto: "Abrir sobre" },
 };
 
+// En Navidad Deke saluda distinto y tiene un par de ocurrencias más.
+const INICIO_NAVIDAD: Dicho = {
+  texto: "¡Feliz Navidad! Abrí el sobre del día, capaz te sale un regalito.",
+  enlace: { href: "/sobre", texto: "Abrir sobre" },
+};
+
+const OCURRENCIAS_NAVIDAD = [
+  "¿Ya le escribiste al Niño Dios? Yo le pedí sobres.",
+  "Este gorro me lo prestaron en el mezzanine. ¿Me queda?",
+];
+
 const OCURRENCIAS = [
   "¡Ey, con cuidado, que soy edición limitada!",
   "No me doblés, que pierdo valor.",
@@ -110,7 +122,9 @@ export function DekeCompa() {
     if (fuera || cerrado) return;
     const propio =
       ruta === "/"
-        ? INICIO
+        ? esNavidad()
+          ? INICIO_NAVIDAD
+          : INICIO
         : POR_PAGINA.find((opcion) => ruta.startsWith(opcion.ruta))?.dicho;
     if (!propio || !puedeHablarSolo(ruta)) return;
     const espera = window.setTimeout(() => {
@@ -153,10 +167,14 @@ export function DekeCompa() {
       decir({ texto: "¡Me volví shiny! Que quede entre nosotros." });
       return;
     }
+    // En Navidad las dos primeras cambian; las que avisan del shiny siguen al final.
+    const ocurrencias = esNavidad()
+      ? [...OCURRENCIAS_NAVIDAD, ...OCURRENCIAS.slice(OCURRENCIAS_NAVIDAD.length)]
+      : OCURRENCIAS;
     decir({
       texto:
-        OCURRENCIAS[(toques.current - 1) % OCURRENCIAS.length] ??
-        OCURRENCIAS[0],
+        ocurrencias[(toques.current - 1) % ocurrencias.length] ??
+        ocurrencias[0],
     });
   }
 

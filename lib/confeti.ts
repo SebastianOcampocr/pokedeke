@@ -1,4 +1,6 @@
 const COLORES = ["#c8201a", "#1437a8", "#ffce1f", "#ffffff", "#0e7c43"];
+// En Navidad (html[data-navidad], ver components/Navidad.tsx): rojo, verde, blanco y dorado.
+const COLORES_NAVIDAD = ["#c8201a", "#0e7c43", "#ffffff", "#ffce1f", "#0e7c43", "#c8201a"];
 
 /** Papelitos de colores del rótulo, sin librerías ni lienzo. */
 export function lanzarConfeti(cantidad = 46) {
@@ -15,6 +17,9 @@ export function lanzarConfeti(cantidad = 46) {
   });
   document.body.append(capa);
 
+  const colores = document.documentElement.hasAttribute("data-navidad")
+    ? COLORES_NAVIDAD
+    : COLORES;
   const alto = window.innerHeight;
   const ancho = window.innerWidth;
 
@@ -27,7 +32,7 @@ export function lanzarConfeti(cantidad = 46) {
       top: `${alto * 0.42}px`,
       width: `${lado}px`,
       height: `${lado * (0.6 + Math.random())}px`,
-      background: COLORES[indice % COLORES.length],
+      background: colores[indice % colores.length],
       border: "1.5px solid #141414",
     });
     capa.append(papel);

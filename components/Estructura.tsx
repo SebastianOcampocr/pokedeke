@@ -16,7 +16,12 @@ import { EnlaceFavoritos } from "./BotonFavorito";
 import { Buscador } from "./Buscador";
 import { Deke } from "./Deke";
 import { IconoChat } from "./Iconos";
-import { CintilloNavidad, LucesNavidad } from "./Navidad";
+import {
+  CintilloNavidad,
+  EsferasNavidad,
+  LucesNavidad,
+  PaisajeNavidad,
+} from "./Navidad";
 import { Revelar } from "./Revelar";
 
 const ENLACES = [
@@ -79,6 +84,7 @@ export function Encabezado() {
       </header>
       <div className="toldo" aria-hidden="true">
         <LucesNavidad />
+        <EsferasNavidad />
       </div>
     </>
   );
@@ -86,7 +92,7 @@ export function Encabezado() {
 
 export function PiePagina() {
   return (
-    <footer className="relative border-t-3 border-tinta bg-azul text-white">
+    <footer className="nieve-arriba relative border-t-3 border-tinta bg-azul text-white">
       <span className="deke-paseo deke-camina" aria-hidden="true">
         <Deke className="w-full" />
       </span>
@@ -167,6 +173,7 @@ export function PiePagina() {
           </Link>
         </nav>
       </div>
+      <PaisajeNavidad />
     </footer>
   );
 }
@@ -206,7 +213,7 @@ export function ZonaBlanca({
   alta?: boolean;
 }) {
   return (
-    <div className="grow border-t-3 border-tinta bg-white">
+    <div className="nieve-arriba grow border-t-3 border-tinta bg-white">
       <div
         className={`mx-auto max-w-6xl px-4 pt-6 pb-14 md:pt-8 ${alta ? "min-h-[70svh]" : ""}`}
       >
@@ -229,15 +236,32 @@ const CINTA = [
   "Si no está, lo buscamos",
 ];
 
-function TiraCinta() {
+// En Navidad la cinta va en rojo y con estos textos (ver Cinta).
+const CINTA_NAVIDAD = [
+  "¡Feliz Navidad!",
+  "Creá tu bulk",
+  "Regalos para todo presupuesto",
+  "Correos a todo el país",
+  "Retiro en Edificio Omni",
+  "Felices fiestas desde el mezzanine",
+  "Pagá con SINPE Móvil",
+  "Pagá con tarjeta",
+  "Si no está, lo buscamos",
+];
+
+function TiraCinta({ navidad = false }: { navidad?: boolean }) {
   return (
     <div className="flex shrink-0 items-center">
-      {CINTA.map((texto) => (
+      {(navidad ? CINTA_NAVIDAD : CINTA).map((texto) => (
         <span key={texto} className="flex items-center">
           <span className="px-5 font-display text-[15px] whitespace-nowrap">
             {texto}
           </span>
-          <span className="size-2.5 rotate-45 bg-amarillo" />
+          {navidad ? (
+            <span className="text-lg leading-none text-amarillo">★</span>
+          ) : (
+            <span className="size-2.5 rotate-45 bg-amarillo" />
+          )}
         </span>
       ))}
     </div>
@@ -248,9 +272,13 @@ function TiraCinta() {
 export function Cinta() {
   return (
     <div className="cinta" aria-hidden="true">
-      <div className="cinta-pista">
+      <div className="cinta-pista sin-navidad">
         <TiraCinta />
         <TiraCinta />
+      </div>
+      <div className="cinta-pista solo-navidad">
+        <TiraCinta navidad />
+        <TiraCinta navidad />
       </div>
     </div>
   );

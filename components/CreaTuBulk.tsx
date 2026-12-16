@@ -304,10 +304,10 @@ function ComoFunciona({
   if (!oferta) {
     return (
       <div className="marco bg-crema p-4 md:p-5">
-        <p className="font-display text-xl text-azul">El precio de bulk vuelve pronto</p>
+        <p className="font-display text-xl text-azul">El precio por cantidad se activa muy pronto</p>
         <p className="mt-1 leading-snug font-medium">
-          Por ahora estas cartas van a su precio normal. Si querés llevarte
-          varias, escribinos y te ayudamos.
+          Por ahora cada carta va a su precio normal. Ya podés ir escogiendo:
+          si querés llevarte varias, escribinos y te ayudamos.
         </p>
       </div>
     );
