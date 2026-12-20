@@ -9957,9 +9957,9 @@
     "categoriaCorta": "Suelta",
     "idioma": "Inglés",
     "precio": 500,
-    "stock": 0,
-    "estado": "Agotado",
-    "vendidos": 1,
+    "stock": 1,
+    "estado": "Disponible",
+    "vendidos": 0,
     "orden": 406,
     "fotos": [
       "/productos/mega-greninja-ex-081-promo.webp"
