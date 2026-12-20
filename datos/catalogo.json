@@ -1539,9 +1539,9 @@
     "categoriaCorta": "Suelta",
     "idioma": "Inglés",
     "precio": 800,
-    "stock": 1,
-    "estado": "Disponible",
-    "vendidos": 0,
+    "stock": 0,
+    "estado": "Agotado",
+    "vendidos": 1,
     "orden": 65,
     "fotos": [
       "/productos/nidorina-088-30th-celebration.webp"
@@ -6138,9 +6138,9 @@
     "categoriaCorta": "Suelta",
     "idioma": "Inglés",
     "precio": 500,
-    "stock": 1,
-    "estado": "Disponible",
-    "vendidos": 0,
+    "stock": 0,
+    "estado": "Agotado",
+    "vendidos": 1,
     "orden": 250,
     "fotos": [
       "/productos/primarina-020-pitch-black.webp"
@@ -6313,9 +6313,9 @@
     "categoriaCorta": "Suelta",
     "idioma": "Inglés",
     "precio": 500,
-    "stock": 1,
-    "estado": "Disponible",
-    "vendidos": 0,
+    "stock": 0,
+    "estado": "Agotado",
+    "vendidos": 1,
     "orden": 257,
     "fotos": [
       "/productos/rampardos-ex-045-pitch-black.webp"
@@ -6488,9 +6488,9 @@
     "categoriaCorta": "Suelta",
     "idioma": "Inglés",
     "precio": 500,
-    "stock": 1,
-    "estado": "Disponible",
-    "vendidos": 0,
+    "stock": 0,
+    "estado": "Agotado",
+    "vendidos": 1,
     "orden": 264,
     "fotos": [
       "/productos/bastiodon-062-pitch-black.webp"
@@ -9957,9 +9957,9 @@
     "categoriaCorta": "Suelta",
     "idioma": "Inglés",
     "precio": 500,
-    "stock": 1,
-    "estado": "Disponible",
-    "vendidos": 0,
+    "stock": 0,
+    "estado": "Agotado",
+    "vendidos": 1,
     "orden": 406,
     "fotos": [
       "/productos/mega-greninja-ex-081-promo.webp"
